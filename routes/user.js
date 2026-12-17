@@ -16,7 +16,7 @@ router
     .post(saveRedirectUrl, passport.authenticate("local", { failureFlash: true, failureRedirect: "/login" }), userController.login);
 
 router.get("/logout", userController.logout);
-/**----------------------------------------------**/
+<%#------------------------------------------------------------------------------%>
 router.post("/demo-login", wrapAsync(userController.demoLogin));
-/**----------------------------------------------**/
+<%#------------------------------------------------------------------------------%>
 module.exports = router;
