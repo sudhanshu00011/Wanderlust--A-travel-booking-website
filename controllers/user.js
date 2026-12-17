@@ -41,3 +41,31 @@ module.exports.logout = (req, res) => {
     req.flash("success", "Logged you out!");
     res.redirect("/listings");
 };
+/** ---------------------------------------------**/
+module.exports.demoLogin = async (req, res, next) => {
+    if (req.isAuthenticated()) {
+        return res.redirect("/listings");
+    }
+
+    const demoUsername = process.env.DEMO_USERNAME;
+    if (!demoUsername) {
+        req.flash("error", "Demo login is currently unavailable.");
+        return res.redirect("/listings");
+    }
+
+    const demoUser = await User.findOne({ username: demoUsername });
+    if (!demoUser) {
+        req.flash("error", "Demo account not found.");
+        return res.redirect("/listings");
+    }
+
+    req.login(demoUser, (err) => {
+        if (err) {
+            return next(err);
+        }
+        req.flash("success", "Logged in as Demo User! You can now add, edit, and delete your listings.");
+        return res.redirect("/listings");
+    });
+};
+
+/** ---------------------------------------------**/
