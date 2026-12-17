@@ -41,7 +41,7 @@ module.exports.logout = (req, res) => {
     req.flash("success", "Logged you out!");
     res.redirect("/listings");
 };
-<%#------------------------------------------------------------------------------%>
+//-----------------------------------------------------------------------------
 module.exports.demoLogin = async (req, res, next) => {
     if (req.isAuthenticated()) {
         return res.redirect("/listings");
@@ -67,4 +67,4 @@ module.exports.demoLogin = async (req, res, next) => {
         return res.redirect("/listings");
     });
 };
-<%#------------------------------------------------------------------------------%>
+// ------------------------------------------------------------------------------
