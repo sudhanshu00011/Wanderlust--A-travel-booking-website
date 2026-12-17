@@ -95,6 +95,22 @@
     </style>
 
     <body>
+        /**------------------------------------------------------------------------------**/
+        <% if (!currentUser) { %>
+            <div class="alert alert-light border shadow-sm alert-dismissible fade show d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 mb-2 py-2 ps-3 pe-5" role="alert">
+                <span class="small mb-0">
+                    <i class="fa-solid fa-circle-info me-1" style="color: #ff385c;"></i>
+                    <b>Reviewing this project?</b> Log in as a Demo User to test adding, editing, and deleting listings.
+                </span>
+                <form action="/demo-login" method="POST" class="m-0">
+                    <button type="submit" class="btn btn-sm text-white fw-semibold" style="background-color: #ff385c; border-radius: 0.5rem;">
+                        Demo Login
+                    </button>
+                </form>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="padding: 0.9rem 1rem;"></button>
+            </div>
+        <% } %>
+        /**------------------------------------------------------------------------------**/
         <div class="cont">
             <div id="filters">
                 <a href="/listings" class="filter"
